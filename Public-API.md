@@ -42,4 +42,8 @@ local myTable = core:LocalizeTableKeys(inputTable)
 local roundedNum = core:Round(1.35782, 3)
 print(roundedNum)
 -- > 1.358
+
+local roundedNum = core:Round(1.35782)
+print(roundedNum)
+-- > 1.0
 ```
