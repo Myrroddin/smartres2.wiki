@@ -22,7 +22,7 @@ core:RegisterModuleOptions(moduleName, moduleOptions)
 
 `:LocalizeTableKeys(inputTable)` Iterates through a table in key, value in pairs and returns the localized keys if their values **are not** equal to `nil`. This is useful for an option where you want to compare, get, or set something without translating what you are using, yet still can display localized strings of the keys in the GUI.
 
-You must add translations to SmartRes2 yourself by calling `LibStub("AceLocale-3.0"):NewLocale("SmartRes2)` to extend the localization table with your new entries. See the [Ace3 API docs](https://www.wowace.com/projects/ace3/pages/api/ace-locale-3-0) and the comment section for more information.
+You must add translations to SmartRes2 yourself by calling `LibStub("AceLocale-3.0"):NewLocale("SmartRes2)` to extend the localization table with your new entries. See the [Ace3 API docs](https://www.wowace.com/projects/ace3/pages/api/ace-locale-3-0) and the comment section for more information. You can create an independent localization table rather than extending SmartRes2. Both methods work.
 
 ---@param `inputTable` a table, which can be a hash table, associative table, or another type of table.
 
