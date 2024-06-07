@@ -10,7 +10,7 @@ local core = LibStub("AceAddon-3.0"):GetAddon("SmartRes2")
 
 `:RegisterModuleOptions(moduleName, moduleOptions)` Used to add and update SmartRes2' options GUI with a module's options table. Call this API during the module's `OnInitialize()` function or `ADDON_LOADED` or later in the loading process, after you have created things like the module's namespace or database defaults.
 
----@param `moduleName` a string, the module name whose options table you are adding to the core addon's options table. Module names are proper names and as such, the parameter should not be localized. If you wish to display a localized name in the GUI, use `moduleOptions.name = L["Some Name"]`.
+---@param `moduleName` a string, the module name whose options table you are adding to the core addon's options table. Module names are proper names and as such, the parameter should not be localized. If you wish to display a localized name in the GUI, use `moduleOptions.name = L["Some Name"]` in the module's options table.
 
 ---@param `moduleOptions` a table, containing the module's options that you are adding to the core addon's options table
 
