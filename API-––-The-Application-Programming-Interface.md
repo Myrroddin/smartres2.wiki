@@ -1,0 +1,45 @@
+# The Core AddOn and the Modules
+
+SmartRes2's API has two parts: the core addon and the Bars/Themes modules, and is not complete. It will be finalized as development nears the end.
+
+## Core AddOn
+
+```lua
+local core = LibStub("AceAddon-3.0"):GetAddon("SmartRes2")
+```
+
+`:RegisterModuleOptions(moduleName, moduleOptions)` Used to add and update SmartRes2' options GUI with a module's options table. Call this API during the module's `OnInitialize()` function or `ADDON_LOADED` or later in the loading process, after you have created things like the module's namespace or database defaults.
+
+---@param `moduleName` a string, the module name whose options table you are adding to the core addon's options table.
+
+---@param `moduleOptions` a table, containing the module's options that you are adding to the core addon's options table
+
+**DO NOT** call `AceConfigRegistry:NotifyChange("SmartRes2")` as this is done for you!
+
+```lua
+core:RegisterModuleOptions(moduleName, moduleOptions)
+```
+
+`:LocalizeTableKeys(inputTable)` Iterates through a table in key, value in pairs and returns the localized keys if their values **are not** equal to `nil`. This is useful for an option where you want to compare, get, or set something without translating what you are using, yet still can display localized strings of the keys in the GUI.
+
+---@param `inputTable` a table, which can be a hash table, associative table, or another type of table.
+
+---@return `outputTable` a table, with `outputTable[key] = L[key]`
+
+```lua
+local myTable = core:LocalizeTableKeys(inputTable)
+```
+
+`:Round(value[, decimals])` Rounds `value` to N `decimals`. 0.5 or higher is rounded up, and 0.4 is rounded down.
+
+---@param `value` a number, and `:Round()` verifies as such.
+
+---@param `decimals` **OPTIONAL**, defaults to 0 if not specified, and it is verified as a number if provided.
+
+---@return `roundedNum` a number, rounded to 0 or more decimal places.
+
+```lua
+local roundedNum = core:Round(1.35782, 3)
+print(roundedNum)
+-- > 1.358
+```
