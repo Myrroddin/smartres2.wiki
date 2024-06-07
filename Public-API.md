@@ -26,7 +26,7 @@ You must add translations to SmartRes2 yourself by calling `LibStub("AceLocale-3
 
 ---@param `inputTable` a table, which can be a hash table, associative table, or another type of table.
 
----@return `outputTable` a table, with `outputTable[key] = L[key]`
+---@return `myTable` a table, with `myTable[key] = L[key]`
 
 ```lua
 local myTable = core:LocalizeTableKeys(inputTable)
