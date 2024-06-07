@@ -53,5 +53,5 @@ print(roundedNum)
 
 local roundedNum = core:Round(1.35782)
 print(roundedNum)
--- > 1.0
+-- > 1 Technically, 1.0, as it remains a type of "float".
 ```
