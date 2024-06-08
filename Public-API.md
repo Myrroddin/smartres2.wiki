@@ -22,13 +22,15 @@ Add and update SmartRes2' options GUI with a module's options table. Call this A
 core:RegisterModuleOptions(moduleName, moduleOptions)
 ```
 
-### `:LocalizeTableKeys(inputTable)`
+### `:LocalizeTableKeys(inputTable[, mL])`
 
 Iterates through a table in key, value in pairs and returns the localized keys if their values **are not** equal to `nil`. This is useful for an option where you want to compare, get, or set something without translating what you are using, yet still can display localized strings of the keys in the GUI.
 
 You must add translations to SmartRes2 yourself by calling `LibStub("AceLocale-3.0"):NewLocale("SmartRes2)` to extend the localization table with your new entries. See the [Ace3 API docs](https://www.wowace.com/projects/ace3/pages/api/ace-locale-3-0) and the comment section of the linked page.
 
 ---@param `inputTable` a table, which can be a hash table, associative table, or another type of table.
+
+---@param `mL` **OPTIONAL**, a table of localizations which defaults to SmartRes2's `L` table. You can either provide your own localization table or extend SmartRes2's table by calling `AceLocale-3.0:NewLocale("SmartRes2")`. See the [AceLocale-3.0](https://www.wowace.com/projects/ace3/pages/api/ace-locale-3-0) docs and comments at the bottom of the page.
 
 ---@return `myTable` a table, with `myTable[key] = L[key]`
 
