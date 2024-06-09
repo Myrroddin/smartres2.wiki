@@ -16,7 +16,7 @@ Add and update SmartRes2' options GUI with a module's options table. Call this A
 
 ---@param `moduleOptions` a table, containing the module's options that you are adding to the core addon's options table
 
-**DO NOT** call `AceConfigRegistry:NotifyChange("SmartRes2")` as this is done for you! If you do not specify `moduleOptions.disabled` then the field (and module) will default to behaving like the Minimap, Chat Options, and Res Bars Options tabs –– greyed out and non-interactable when the core addon is disabled.
+**DO NOT** call `AceConfigRegistry:NotifyChange("SmartRes2")` as this is done for you! If you do not specify how you wish `moduleOptions.disabled` to operate, then the field (and module) will default to behaving like the Minimap, Chat Options, and Res Bars Options tabs –– greyed out and non-interactable when the core addon is disabled.
 
 ```lua
 core:RegisterModuleOptions(moduleName, moduleOptions)
