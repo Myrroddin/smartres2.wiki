@@ -1,6 +1,6 @@
 # The Core AddOn and the Modules
 
-SmartRes2's API has two parts: the core addon and the Bars/Themes modules, and is not complete. It will be finalized as development nears the end.
+SmartRes2's API has two parts: the core addon and the Bars module, and is not complete. It will be finalized as development nears the end.
 
 ## Core AddOn
 
