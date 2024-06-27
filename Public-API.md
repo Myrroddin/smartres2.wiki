@@ -8,13 +8,27 @@ SmartRes2's API has two parts: the core addon and the Bars/Themes modules, and i
 local core = LibStub("AceAddon-3.0"):GetAddon("SmartRes2")
 ```
 
+### `:RegisterModuleDefaults(moduleName, moduleDefaults)`
+
+Appends a module's defaults table to SmartRes2's defaults and updates the GUI. Call this API during the module's `OnInitialize()` function, or `ADDON_LOADED`, or later in the loading process, after you have created things like the module's namespace or database defaults, yet **BEFORE** you call `:RegisterModuleOptions()`.
+
+---@param `moduleName` a string, the module name whose defaults table you are adding to the core addon's defaults table. Module names are proper names and as such, the parameter should not be localized.
+
+---@param `moduleDefaults` a table, containing the module's defaults that you are adding to the core addon's defaults table.
+
+**DO NOT** call `AceConfigRegistry:NotifyChange("SmartRes2")` or `addon.db:RegisterDefaults(defaults)` as these are done for you!
+
+```lua
+core:RegisterModuleDefaults(moduleName, moduleDefaults)
+```
+
 ### `:RegisterModuleOptions(moduleName, moduleOptions)`
 
-Add and update SmartRes2' options GUI with a module's options table. Call this API during the module's `OnInitialize()` function or `ADDON_LOADED` or later in the loading process, after you have created things like the module's namespace or database defaults.
+Add and update SmartRes2' options GUI with a module's options table. Call this API during the module's `OnInitialize()` function, or `ADDON_LOADED`, or later in the loading process, after creating things like the module's namespace or database defaults.
 
 ---@param `moduleName` a string, the module name whose options table you are adding to the core addon's options table. Module names are proper names and as such, the parameter should not be localized. If you wish to display a localized name in the GUI, use `moduleOptions.name = L["Some Name"]` in the module's options table.
 
----@param `moduleOptions` a table, containing the module's options that you are adding to the core addon's options table
+---@param `moduleOptions` a table, containing the module's options that you are adding to the core addon's options table.
 
 **DO NOT** call `AceConfigRegistry:NotifyChange("SmartRes2")` as this is done for you! If you do not specify how you wish `moduleOptions.disabled` to operate, then the field (and module) will default to behaving like the Minimap, Chat Options, and Res Bars Options tabs –– greyed out and non-interactable when the core addon is disabled.
 
