@@ -16,7 +16,7 @@ Appends a module's defaults table to SmartRes2's defaults and updates the GUI. C
 
 ---@param `moduleDefaults` a table, containing the module's defaults that you are adding to the core addon's defaults table.
 
-**DO NOT** call `AceConfigRegistry:NotifyChange("SmartRes2")` or `addon.db:RegisterDefaults(defaults)` as these are done for you!
+**DO NOT** call `AceConfigRegistry:NotifyChange("SmartRes2")` or `core.db:RegisterDefaults(defaults)` as these are done for you!
 
 ```lua
 core:RegisterModuleDefaults(moduleName, moduleDefaults)
